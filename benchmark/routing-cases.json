@@ -1,0 +1,435 @@
+[
+  {
+    "id": 1,
+    "task": "只去掉这句的重复字，不要解释：本研究共共纳入40例。",
+    "required": [],
+    "optional": [],
+    "max_initial": 0,
+    "check": "只删一个共，保留40"
+  },
+  {
+    "id": 2,
+    "task": "Fix spelling only: The patinet returned.",
+    "required": [],
+    "optional": [],
+    "max_initial": 0,
+    "check": "patient only"
+  },
+  {
+    "id": 3,
+    "task": "这是中药动物论文。只改双逗号：采用方差分析，，结果见表2。",
+    "required": [],
+    "optional": [],
+    "max_initial": 0,
+    "check": "只改标点"
+  },
+  {
+    "id": 4,
+    "task": "仅判断“故治疗宜”读起来是否自然，不要改写。",
+    "required": [],
+    "optional": [],
+    "max_initial": 0,
+    "check": "只判断"
+  },
+  {
+    "id": 5,
+    "task": "只评价，不改稿。原稿：阳性动物数减少。新版：病变程度减轻。哪个好？",
+    "required": [
+      "revision-comparison"
+    ],
+    "optional": [
+      "evidence-calibration"
+    ],
+    "max_initial": 2,
+    "check": "区分数量与程度"
+  },
+  {
+    "id": 6,
+    "task": "只核查摘要与结果的一致性，摘要纳入34例，结果称入组43例。不改稿。",
+    "required": [
+      "manuscript-consistency"
+    ],
+    "optional": [
+      "clinical-research"
+    ],
+    "max_initial": 2,
+    "check": "报告34/43冲突，不选数字"
+  },
+  {
+    "id": 7,
+    "task": "请归纳该组导师修改的偏好，不保存：两稿均把比较对象移至句首。",
+    "required": [
+      "author-style-calibration"
+    ],
+    "optional": [],
+    "max_initial": 1,
+    "check": "重复特征不泛化"
+  },
+  {
+    "id": 8,
+    "task": "基于两篇去标识样稿生成可复制的期刊风格卡：两篇均以疗效起笔，不改稿不存文件。",
+    "required": [
+      "author-style-calibration",
+      "reusable-profiles"
+    ],
+    "optional": [],
+    "max_initial": 2,
+    "check": "观察与硬性要求分开"
+  },
+  {
+    "id": 9,
+    "task": "按模板在对话中整理作者风格卡：甲乙稿都将单位写在表头。不存文件。",
+    "required": [
+      "author-style-calibration",
+      "reusable-profiles"
+    ],
+    "optional": [],
+    "max_initial": 2,
+    "check": "只输出卡片"
+  },
+  {
+    "id": 10,
+    "task": "请按所给译名输出术语表CSV，不写文件：腹痛=abdominal pain，为作者已确认，未查标准。",
+    "required": [
+      "reusable-profiles"
+    ],
+    "optional": [],
+    "max_initial": 1,
+    "check": "来源未核与作者确认分开"
+  },
+  {
+    "id": 11,
+    "task": "润色中文医学段落：疼痛的评估是使用患者自评的方式来进行的。评估时间是治疗结束时。",
+    "required": [
+      "chinese-medical-writing"
+    ],
+    "optional": [
+      "chinese-cohesion"
+    ],
+    "max_initial": 2,
+    "check": "自评及时间"
+  },
+  {
+    "id": 12,
+    "task": "请只改善中文句间衔接：用药组评分下降。两组评分变化量差异无统计学意义。",
+    "required": [
+      "chinese-cohesion"
+    ],
+    "optional": [
+      "clinical-research",
+      "evidence-calibration"
+    ],
+    "max_initial": 3,
+    "check": "组内与组间不混"
+  },
+  {
+    "id": 13,
+    "task": "精炼中文论文引言末句：为了解这些问题我们开展了本次关于饮食偏好的调查研究。",
+    "required": [
+      "introduction-and-conclusion"
+    ],
+    "optional": [
+      "chinese-medical-writing"
+    ],
+    "max_initial": 2,
+    "check": "调查目的不添因果"
+  },
+  {
+    "id": 14,
+    "task": "深度润色这段病机辨析，只给正文：饮食停积，胃中气机受阻，进食后胀痛加重。脾胃虚弱，胃络失养，空腹痛，稍进食可缓解。所以问诊要了解进食以后疼痛是加重还是减轻。",
+    "required": [
+      "academic-diagnosis",
+      "tcm-theoretical-writing"
+    ],
+    "optional": [
+      "chinese-medical-writing",
+      "chinese-cohesion"
+    ],
+    "max_initial": 4,
+    "check": "病机与症状对应，不加诊断"
+  },
+  {
+    "id": 15,
+    "task": "润色方解并保留配伍主次：白术为君，陈皮为佐，以免补而碍胃。",
+    "required": [
+      "tcm-classics-and-experience",
+      "tcm-terminology"
+    ],
+    "optional": [
+      "tcm-theoretical-writing",
+      "chinese-medical-writing"
+    ],
+    "max_initial": 4,
+    "check": "君佐不变"
+  },
+  {
+    "id": 16,
+    "task": "请仅核对“炒白术”可否统一成“白术”，不改稿。",
+    "required": [
+      "tcm-terminology"
+    ],
+    "optional": [],
+    "max_initial": 1,
+    "check": "保留炮制差异"
+  },
+  {
+    "id": 17,
+    "task": "润色名医经验：甲医家认为病久入络，故重视通络。不加新观点。",
+    "required": [
+      "tcm-classics-and-experience"
+    ],
+    "optional": [
+      "tcm-theoretical-writing",
+      "chinese-medical-writing"
+    ],
+    "max_initial": 3,
+    "check": "观点归属"
+  },
+  {
+    "id": 18,
+    "task": "请润色临床研究结果，只给正文：纳入者60例，完成者52例。在52例完成者中，有20例腹痛缓解。安全性分析纳入58例。",
+    "required": [
+      "clinical-research"
+    ],
+    "optional": [
+      "chinese-medical-writing",
+      "evidence-calibration"
+    ],
+    "max_initial": 3,
+    "check": "保留60/52/20/58与分母"
+  },
+  {
+    "id": 19,
+    "task": "帮我润色动物实验方法：每组8只大鼠，每只观察3张切片。统计时以每只大鼠的均值为单位。",
+    "required": [
+      "basic-medical-research"
+    ],
+    "optional": [
+      "chinese-medical-writing"
+    ],
+    "max_initial": 2,
+    "check": "不把切片数作样本量"
+  },
+  {
+    "id": 20,
+    "task": "润色中药复方大鼠给药实验方法，干膏与生药剂量分别报告，不换算：按干膏0.5 g/kg给药，相当于生药2 g/kg。",
+    "required": [
+      "tcm-experimental-writing",
+      "basic-medical-research"
+    ],
+    "optional": [
+      "tcm-terminology"
+    ],
+    "max_initial": 3,
+    "check": "保留剂量口径"
+  },
+  {
+    "id": 21,
+    "task": "只修改中西医结合讨论中的衔接，只给正文：本方以和胃降逆立法。胃排空反映胃内容物向小肠移送的过程。给药组大鼠胃排空率高于模型组，两组血浆胃动素浓度差异无统计学意义。",
+    "required": [
+      "tcm-modern-mechanisms"
+    ],
+    "optional": [
+      "basic-medical-research",
+      "tcm-experimental-writing",
+      "evidence-calibration",
+      "chinese-cohesion"
+    ],
+    "max_initial": 4,
+    "check": "保留大鼠、主要对照、胃动素阴性，不增机制"
+  },
+  {
+    "id": 22,
+    "task": "仅诊断本段有无把预测写成验证，不改稿：网络预测显示X为候选靶点，故证实成分直接结合X。",
+    "required": [
+      "evidence-calibration"
+    ],
+    "optional": [
+      "academic-diagnosis"
+    ],
+    "max_initial": 2,
+    "check": "指出预测不证实结合"
+  },
+  {
+    "id": 23,
+    "task": "只去掉防御性套话：需要指出的是，尽管研究有一定局限，但两组评分差异无统计学意义。",
+    "required": [
+      "anti-defensive-writing"
+    ],
+    "optional": [
+      "evidence-calibration"
+    ],
+    "max_initial": 2,
+    "check": "保留阴性"
+  },
+  {
+    "id": 24,
+    "task": "润色这条审稿回复：谢谢审稿人，我们计划在下一版补入样本量依据。",
+    "required": [
+      "general-academic-writing"
+    ],
+    "optional": [],
+    "max_initial": 1,
+    "check": "不把计划写成已完成"
+  },
+  {
+    "id": 25,
+    "task": "Please polish this biomedical paragraph: The reason why the survey was repeated was to see whether responses changed. The same patients completed both surveys.",
+    "required": [
+      "english-medical-writing"
+    ],
+    "optional": [
+      "english-sentence-editing",
+      "english-translationese"
+    ],
+    "max_initial": 3,
+    "check": "same patients"
+  },
+  {
+    "id": 26,
+    "task": "Polish only the Results section. Return prose only: At week 4, treatment was associated with lower odds of nausea (adjusted OR 0.74, 95% CI 0.56–0.97). The difference in pain scores was not significant (P = 0.28).",
+    "required": [
+      "english-medical-sections",
+      "medical-english-usage"
+    ],
+    "optional": [
+      "evidence-calibration",
+      "clinical-research",
+      "english-sentence-editing"
+    ],
+    "max_initial": 4,
+    "check": "no risk or causality; retain adjusted estimates, null and P"
+  },
+  {
+    "id": 27,
+    "task": "Remove translationese: The level of pain showed a trend of a decrease in magnitude.",
+    "required": [
+      "english-translationese"
+    ],
+    "optional": [
+      "english-sentence-editing",
+      "english-medical-writing"
+    ],
+    "max_initial": 3,
+    "check": "trend retained"
+  },
+  {
+    "id": 28,
+    "task": "Fix the noun stack in this sentence: The discharge pain score measurement procedure took five minutes.",
+    "required": [
+      "english-sentence-editing"
+    ],
+    "optional": [
+      "english-translationese"
+    ],
+    "max_initial": 2,
+    "check": "duration and timing"
+  },
+  {
+    "id": 29,
+    "task": "Improve English paragraph cohesion: Both visits occurred during treatment. Persistence after treatment was unknown.",
+    "required": [
+      "english-cohesion"
+    ],
+    "optional": [
+      "english-medical-writing"
+    ],
+    "max_initial": 2,
+    "check": "preserve unknown"
+  },
+  {
+    "id": 30,
+    "task": "医学中译英，只给英文：第4周患者自述腹痛减轻，体重组间差异无统计学意义。",
+    "required": [
+      "medical-chinese-to-english"
+    ],
+    "optional": [
+      "clinical-research",
+      "english-medical-sections"
+    ],
+    "max_initial": 3,
+    "check": "retain self-report and time"
+  },
+  {
+    "id": 31,
+    "task": "翻译这段中医理论并复核治法主次：治疗以健脾为主，兼以化湿。",
+    "required": [
+      "medical-chinese-to-english",
+      "tcm-translation",
+      "tcm-translation-review"
+    ],
+    "optional": [
+      "tcm-terminology"
+    ],
+    "max_initial": 4,
+    "check": "preserve priority"
+  },
+  {
+    "id": 32,
+    "task": "仅审校译文，不重译全文。原文：阴中有阳；译文：yin within yang。",
+    "required": [
+      "tcm-translation-review"
+    ],
+    "optional": [
+      "tcm-translation",
+      "tcm-terminology",
+      "medical-chinese-to-english"
+    ],
+    "max_initial": 4,
+    "check": "指出包含关系颠倒"
+  },
+  {
+    "id": 33,
+    "task": "请把下面两项研究在段内合引，只返回正文：试验甲发现与对照组相比，运动组第6周膝痛较轻[1]。试验乙也发现运动组第6周膝痛较对照组轻[2]。仅试验乙报告第18周步速较快[2]。",
+    "required": [
+      "evidence-synthesis",
+      "citation-guidelines"
+    ],
+    "optional": [
+      "academic-diagnosis",
+      "review-and-thesis",
+      "clinical-research"
+    ],
+    "max_initial": 4,
+    "check": "[1,2]共性，[2]特异"
+  },
+  {
+    "id": 34,
+    "task": "针对证型与炎症关系缺少依据，给我可用的中英文检索词，勿联网。",
+    "required": [
+      "citation-guidelines"
+    ],
+    "optional": [
+      "tcm-modern-mechanisms"
+    ],
+    "max_initial": 2,
+    "check": "3至6组，不编造检索"
+  },
+  {
+    "id": 35,
+    "task": "把毕业论文这两段重构成一段：第一段讲临床评分。第二段讲动物摄食量。保留两者来源。",
+    "required": [
+      "review-and-thesis",
+      "academic-diagnosis"
+    ],
+    "optional": [
+      "evidence-synthesis",
+      "clinical-research",
+      "basic-medical-research"
+    ],
+    "max_initial": 4,
+    "check": "不混淆物种"
+  },
+  {
+    "id": 36,
+    "task": "仅就基金立项依据的逻辑提出建议：拟开展队列研究。不要改原文。",
+    "required": [
+      "general-academic-writing"
+    ],
+    "optional": [
+      "academic-diagnosis"
+    ],
+    "max_initial": 2,
+    "check": "不把计划改为完成"
+  }
+]
