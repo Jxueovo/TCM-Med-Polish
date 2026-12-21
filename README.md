@@ -6,7 +6,7 @@
 
 项目开发与维护：[Jxueovo](https://github.com/Jxueovo)
 
-[English](README.en.md) · [快速使用](#start) · [25 组双语提示词](#prompts) · [专业核对工具](#checker) · [安装教程](docs/installation-zh.md)
+[English](README.en.md) · [快速安装](#quick-install) · [快速使用](#start) · [25 组双语提示词](#prompts) · [专业核对工具](#checker) · [安装教程](docs/installation-zh.md)
 
 **v1.0.0**　专为中西医结合研究设计，支持中文论文润色、英文 SCI 论文润色和医学中译英。写讨论时，把中医治法与临床或实验发现联系起来，分清哪些是观察结果，哪些是机制推断。也可单独处理临床医学、基础医学和中医理论稿件。
 
@@ -15,6 +15,29 @@
 上传 Lite 或一份专业指南，确认对话助手能读到全文。贴一段已去标识的原稿，只说“润色一下”。Auto 会根据原文选用文件内的相关规则，默认保留原语言，直接给改稿。需要合引时另说“允许在本段内合并同类证据，保留每项发现的出处”。
 
 [按场景查阅模块](docs/routing.md) · [动态路由评测](benchmark/routing.md)　完整版按当前任务读取参考资料，便携版为预先选编的单文件。
+
+<a id="quick-install"></a>
+## 快速安装
+
+**Codex**｜把下面这段复制到 Codex 对话框，直接指定仓库，无需搜索项目名。
+
+```text
+请用 $skill-installer 从 https://github.com/Jxueovo/TCM-Med-Polish 安装完整版。
+SKILL.md 在仓库根目录。请使用以下安装参数：
+--repo Jxueovo/TCM-Med-Polish --ref v1.0.0 --path . --name tcm-med-polish
+如已安装同名技能，请先告诉我路径，不要覆盖。安装后核对版本和 references/ 目录。
+```
+
+**Claude Code / Cursor**｜在目标项目中打开对应工具，复制以下指令：
+
+```text
+请下载 https://github.com/Jxueovo/TCM-Med-Polish/releases/download/v1.0.0/TCM-Med-Polish-v1.0.0-full.zip
+解压后，把整个 tcm-med-polish 文件夹放到当前项目的技能目录。
+Claude Code 用 .claude/skills/，Cursor 用 .cursor/skills/，只安装到当前工具对应的位置。
+若同名目录已存在，请停止并告知路径。完成后确认 SKILL.md 和 references/ 位于同一层。
+```
+
+**验证安装**：在 Codex 中用 `/skills` 查找 `tcm-med-polish`，或输入 `$tcm-med-polish` 后接任务。若下载失败或找不到技能，参见[手动安装与排错](docs/installation-zh.md#full)。
 
 <a id="examples"></a>
 **核对缩写与统计符号**：[提示词 18](PROMPTS.md#p18) 可分别检查中文摘要、英文摘要和正文中的首次定义。纯文本可核对用词和符号，不能确认 Word 的实际斜体。

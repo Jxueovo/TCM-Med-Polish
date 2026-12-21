@@ -6,7 +6,7 @@
 
 Developed and maintained by [Jxueovo](https://github.com/Jxueovo)
 
-[中文首页](README.md) · [Quick start](#quick-start) · [25 bilingual prompts](#pick-a-task) · [Checker](#checker) · [Setup](docs/installation-en.md)
+[中文首页](README.md) · [Quick install](#quick-install) · [Quick start](#quick-start) · [25 bilingual prompts](#pick-a-task) · [Checker](#checker) · [Setup](docs/installation-en.md)
 
 **v1.0.0**　Polish medical papers in Chinese or English, translate from Chinese into English, or review a bilingual draft. Designed for research that integrates traditional Chinese medicine (TCM) with modern clinical and biomedical science, the guides also support clinical, experimental and theoretical papers.
 
@@ -17,6 +17,29 @@ Developed and maintained by [Jxueovo](https://github.com/Jxueovo)
 Attach Lite or one specialist guide to a chat that can read it in full. Paste a de-identified passage and ask “Polish this.” Auto uses applicable rules within that file, preserves the original language and normally returns only the revised text. Request synthesis or citation regrouping explicitly.
 
 [Task-to-file guide (Chinese)](docs/routing.md) · [Routing evaluation](benchmark/routing.md) — the full skill selects references on demand; chat guides are preassembled.
+
+<a id="quick-install"></a>
+## Quick install
+
+**Codex** · Paste this into Codex to install from the exact repository without searching by name.
+
+```text
+Use $skill-installer to install the full skill from https://github.com/Jxueovo/TCM-Med-Polish.
+SKILL.md is at the repository root. Use these installer arguments:
+--repo Jxueovo/TCM-Med-Polish --ref v1.0.0 --path . --name tcm-med-polish
+If already installed, report the path instead of overwriting it. Check the version and references/ after installation.
+```
+
+**Claude Code / Cursor** · Open the target project in your tool and paste this prompt:
+
+```text
+Download https://github.com/Jxueovo/TCM-Med-Polish/releases/download/v1.0.0/TCM-Med-Polish-v1.0.0-full.zip
+Extract the archive and copy the entire tcm-med-polish folder into this project's skill directory.
+Use .claude/skills/ for Claude Code or .cursor/skills/ for Cursor. Install only for the current tool.
+If the folder already exists, stop and report its path. Check that SKILL.md and references/ are siblings.
+```
+
+**Verify**: In Codex, look for `tcm-med-polish` in `/skills` or type `$tcm-med-polish` followed by your task. If the download fails or the skill is missing, see [manual setup and troubleshooting](docs/installation-en.md#full).
 
 <a id="examples"></a>
 ## Examples
